@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAIZOKU-COPY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- PANTALLA DE INICIO -->
+    <div id="pantalla-inicio">
+        
+        <!-- LOGO, MENÚ Y CONTACTO -->
+        <div class="header-inicio">
+            <div class="menu-container">
+                <button class="btn-menu" onclick="toggleMenu()">☰ Menú</button>
+                <div id="dropdown-menu" class="dropdown-contenido oculto">
+                    <a onclick="mostrarGeneros('Película')">🎬 Películas</a>
+                    <a onclick="mostrarGeneros('Serie')">📺 Series</a>
+                    <a onclick="mostrarGeneros('Novela')">📖 Novelas</a>
+                    <a onclick="mostrarGeneros('Anime')">🌸 Animes</a>
+                    <a onclick="mostrarMiLista('favoritos')">❤️ Mis favoritos</a>
+                    <a onclick="mostrarMiLista('pendientes')">📌 Ver más tarde</a>
+                </div>
+            </div>
+            
+            <h1>🏴‍☠️ KAIZOKU-COPY</h1>
+
+            <!-- SECCIÓN DE CONTACTO (Número y WhatsApp) -->
+            <div class="contacto-container">
+                <a href="tel:+5354800594" class="numero-telefono">📞 +53 54800594</a>
+                <a href="https://wa.me/5354800594?text=Hola,%20vi%20tu%20catálogo%20KAIZOKU-COPY%20y%20quiero%20hacer%20un%20pedido." target="_blank" class="btn-whatsapp">
+                    <span style="font-size: 18px;">🟢</span> WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <!-- BUSCADOR Y HISTORIAL -->
+        <div class="buscador-container">
+            <input type="text" id="input-busqueda" list="lista-paises" placeholder="Buscar película, serie, anime, novela, actor, género o país..." autocomplete="off">
+            <datalist id="lista-paises"></datalist>
+            <button id="btn-buscar">🔍</button>
+            <ul id="historial-busqueda" class="oculto"></ul>
+        </div>
+
+        <!-- CONTENEDOR DE CARRUSELES -->
+        <div id="contenedor-carruseles"></div>
+    </div>
+
+    <!-- PANTALLA DE RESULTADOS / DETALLES -->
+    <div id="pantalla-resultados" class="oculto">
+        <div class="nav-superior">
+            <button onclick="volverInicio()">🏠 Inicio</button>
+            <button id="btn-atras" onclick="irAtras()" style="display: none;">⬅ Atrás</button>
+        </div>
+        <h2 id="titulo-pantalla"></h2>
+        <div id="contenido-resultados"></div>
+    </div>
+
+    <!-- VISOR DE IMAGEN EN GRANDE (Lightbox) -->
+    <div id="lightbox" class="oculto" onclick="cerrarLightbox()">
+        <span class="cerrar-lightbox">&times;</span>
+        <img id="img-lightbox" src="" alt="Foto en grande">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
